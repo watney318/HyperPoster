@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HyperPoster</string>
+    <string name="module_description">将 iOS 多状态交互壁纸引擎（AOD/锁屏/桌面 + 1:1 跟手 + 时钟景深）移植至 HyperOS</string>
+    <string name="super_wallpaper_label">HyperPoster</string>
+    <string name="super_wallpaper_description">iOS 多状态交互壁纸独立引擎</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">主页</string>
+    <string name="tab_library">壁纸库</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- Restart scope -->
+    <string name="restart_menu">重启作用域</string>
+    <string name="restart_action">重启</string>
+    <string name="restart_scope">重启全部作用域</string>
+    <string name="restart_systemui">重启系统界面</string>
+    <string name="restart_wallpaper">重启壁纸</string>
+    <string name="restart_aod">重启息屏与锁屏编辑</string>
+    <string name="restart_stale">重启更新的作用域</string>
+    <string name="restart_confirm_summary">重启目标进程会使屏幕短暂黑屏并重新加载模块，确认继续吗？</string>
+    <string name="restart_root_failed">无法获取 Root 权限，请在 Root 管理器中授予权限或前往 LSPosed 手动重启</string>
+    <string name="restart_triggered">已触发 %1$s，等待进程重新连接…</string>
+
+    <!-- Home status card -->
+    <string name="home_status_active">模块已激活</string>
+    <string name="home_status_partial">通道部分激活</string>
+    <string name="home_status_inactive">模块未激活</string>
+    <string name="home_status_inactive_hint">请在 LSPosed 中启用并勾选作用域后点击右上角重启</string>
+    <string name="home_stale_title">模块已更新</string>
+    <string name="home_stale_summary">%1$d 个作用域进程仍在运行旧版本</string>
+    <string name="home_stale_action">点击重启更新的作用域</string>
+
+    <!-- Common actions -->
+    <string name="action_cancel">取消</string>
+    <string name="action_confirm">确认</string>
+    <string name="action_delete">删除</string>
+    <string name="action_back">返回</string>
+    <string name="action_copy">复制</string>
+    <string name="action_clear">清空</string>
+
+    <!-- Home preview & apply -->
+    <string name="section_preview">实时双层预览</string>
+    <string name="section_quick_entries">通道与快捷入口</string>
+    <string name="apply_super_wallpaper">一键以超级壁纸模式应用</string>
+    <string name="open_super_wallpaper_list">系统超级壁纸列表</string>
+    <string name="apply_super_wallpaper_toast">正在以超级壁纸模式应用 HyperPoster…</string>
+    <string name="open_super_wallpaper_list_missing">未找到超级壁纸列表入口</string>
+    <string name="preview_state_aod">AOD</string>
+    <string name="preview_state_lock">锁屏</string>
+    <string name="preview_state_home">桌面</string>
+    <string name="preview_appearance_dark">深色外观</string>
+    <string name="preview_appearance_light">浅色外观</string>
+
+    <!-- Library -->
+    <string name="library_title">壁纸库</string>
+    <string name="library_import">导入 .tendies</string>
+    <string name="library_rebuild">重建内置壁纸库</string>
+    <string name="library_delete_title">删除已导入壁纸</string>
+    <string name="library_delete_confirm">确认删除「%1$s」吗？此操作无法撤销。</string>
+    <string name="library_switched">已热切换壁纸：%1$s</string>
+    <string name="library_syncing_toast">正在重建内置壁纸库…</string>
+
+    <!-- Settings & Theme -->
+    <string name="settings_engine">壁纸引擎</string>
+    <string name="settings_interface">外观与界面</string>
+    <string name="settings_system">系统与维护</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_theme">主题与界面风格</string>
+    <string name="settings_theme_summary">OS4 / OS3 风格、配色模式、柔光卡片与导航栏</string>
+    <string name="settings_diagnostics">通道诊断与实时日志</string>
+    <string name="settings_restart_scope">快捷重启作用域</string>
+    <string name="settings_restart_scope_summary">快速重启全部或单个 Xposed 作用域进程（需要 Root）</string>
+    <string name="ui_style">界面风格</string>
+    <string name="ui_style_os4">OS4</string>
+    <string name="ui_style_os3">OS3</string>
+    <string name="theme_mode">主题模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_monet_system">Monet 跟随系统</string>
+    <string name="theme_monet_light">Monet 浅色</string>
+    <string name="theme_monet_dark">Monet 深色</string>
+    <string name="card_glass">卡片柔光玻璃</string>
+    <string name="card_glass_summary">为 OS4 卡片启用边缘高光描边与柔和阴影</string>
+    <string name="floating_navbar">悬浮导航栏</string>
+    <string name="floating_navbar_summary">在 OS3 模式下使用悬浮胶囊底部导航栏</string>
+    <string name="blur_enabled">背景模糊</string>
+    <string name="blur_enabled_summary">在 OS3 模式下启用顶栏与底栏实时背景模糊</string>
+
+    <!-- Diagnostics -->
+    <string name="diagnostics_title">通道诊断与日志</string>
+    <string name="diagnostics_section_channels">作用域与系统通道</string>
+    <string name="diagnostics_section_logs">实时信号日志</string>
+    <string name="diagnostics_logs_copied">已复制日志到剪贴板</string>
+    <string name="diagnostics_logs_cleared">已清空信号日志</string>
+    <string name="diagnostics_logs_empty">暂无信号日志。</string>
+</resources>

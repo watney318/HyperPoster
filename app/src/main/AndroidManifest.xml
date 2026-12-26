@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.AMBIENT_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+
+    <queries>
+        <package android:name="com.miui.miwallpaper" />
+        <package android:name="com.miui.aod" />
+        <package android:name="com.android.systemui" />
+        <package android:name="com.android.thememanager" />
+    </queries>
+
+    <application
+        android:name=".HyperPosterApp"
+        android:allowBackup="true"
+        android:description="@string/module_description"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.HyperPoster">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.HyperPoster"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.screen.ThemeActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HyperPoster" />
+
+        <activity
+            android:name=".ui.screen.DiagnosticsActivity"
+            android:exported="false"
+            android:theme="@style/Theme.HyperPoster" />
+
+        <!--
+            Standalone HyperOS Super Wallpaper service.
+            Declares the exact intent-filters and meta-data keys read by com.miui.miwallpaper
+            (SuperWallpaperResourceProvider) and com.miui.aod (SuperWallpaperReceiver / WallPaperUtils).
+        -->
+        <service
+            android:name=".wallpaper.HyperPosterWallpaperService"
+            android:defaultToDeviceProtectedStorage="true"
+            android:directBootAware="true"
+            android:exported="true"
+            android:label="@string/super_wallpaper_label"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <action android:name="miui.service.wallpaper.SuperWallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/super_wallpaper" />
+            <meta-data
+                android:name="is_super_wallpaper"
+                android:value="true" />
+            <meta-data
+                android:name="id"
+                android:value="hyperposter" />
+            <meta-data
+                android:name="banner"
+                android:resource="@drawable/hp_banner" />
+            <meta-data
+                android:name="preview"
+                android:resource="@drawable/hp_lock_preview" />
+            <meta-data
+                android:name="aod_small_preview"
+                android:resource="@drawable/hp_aod_preview" />
+            <meta-data
+                android:name="aod_small_preview_dark"
+                android:resource="@drawable/hp_aod_preview" />
+            <meta-data
+                android:name="lockscreen_small_preview"
+                android:resource="@drawable/hp_lock_preview" />
+            <meta-data
+                android:name="lockscreen_small_preview_dark"
+                android:resource="@drawable/hp_lock_preview" />
+            <meta-data
+                android:name="desk_position_count"
+                android:value="1" />
+            <meta-data
+                android:name="home_small_preview_0"
+                android:resource="@drawable/hp_home_preview" />
+            <meta-data
+                android:name="home_small_preview_0_dark"
+                android:resource="@drawable/hp_home_preview" />
+            <meta-data
+                android:name="clock_position_x"
+                android:value="0.34" />
+            <meta-data
+                android:name="clock_position_y"
+                android:value="0.12" />
+            <meta-data
+                android:name="dual_clock_position_x_anchor_right"
+                android:value="0.65" />
+            <meta-data
+                android:name="dual_clock_position_y"
+                android:value="0.6" />
+            <meta-data
+                android:name="darkmode_change_mode"
+                android:value="2" />
+        </service>
+
+        <!--
+            High-frequency Binder bridge bound by SystemUI and com.miui.miwallpaper hooks.
+            Runs in the same process as HyperPosterWallpaperService so Surface handover and
+            120Hz unlockRatio events reach DualSurfaceRenderer with zero extra IPC hops.
+        -->
+        <service
+            android:name=".ipc.HyperPosterBridgeService"
+            android:directBootAware="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.hyper.poster.action.BIND_BRIDGE" />
+            </intent-filter>
+        </service>
+
+        <provider
+            android:name=".ipc.HyperPosterStatusProvider"
+            android:authorities="com.hyper.poster.status"
+            android:directBootAware="true"
+            android:exported="true" />
+    </application>
+</manifest>
